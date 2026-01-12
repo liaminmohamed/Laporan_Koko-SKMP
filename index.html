@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>PELAPORAN KOKURIKULUM SK MORNI POK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="container">
+
+  <div class="logo-box">
+    <img src="logo.png" class="logo">
+  </div>
+
+  <h1>PELAPORAN KOKURIKULUM</h1>
+  <h2>SEKOLAH KEBANGSAAN MORNI POK</h2>
+  <hr>
+
+  <!-- LOGIN -->
+  <label>LOGIN PENGGUNA</label>
+  <select id="login">
+    <option value="">PILIH</option>
+    <option value="GURU">GURU</option>
+    <option value="GPK KOKO">GPK KOKO</option>
+    <option value="GURU BESAR">GURU BESAR</option>
+  </select>
+
+  <label>KATEGORI</label>
+  <select id="kategori" onchange="updateUnit()">
+    <option value="">PILIH KATEGORI</option>
+    <option value="BADAN BERUNIFORM">BADAN BERUNIFORM</option>
+    <option value="PERSATUAN">PERSATUAN</option>
+    <option value="SUKAN">SUKAN</option>
+    <option value="AKTIVITI TAHUNAN">AKTIVITI TAHUNAN</option>
+  </select>
+
+  <label>UNIT / KELAB / SUKAN</label>
+  <select id="unit">
+    <option value="">SILA PILIH KATEGORI DAHULU</option>
+  </select>
+
+  <label>TARIKH</label>
+  <input id="tarikh" type="date">
+
+  <label>MASA</label>
+  <input id="masa" type="time">
+
+  <label>TEMPAT</label>
+  <input id="tempat" type="text">
+
+  <label>BILANGAN KEHADIRAN</label>
+  <input id="hadir" type="number" oninput="kiraPeratus()">
+
+  <label>BILANGAN MURID SEPATUTNYA</label>
+  <input id="sepatutnya" type="number" oninput="kiraPeratus()">
+
+  <label>PERATUS KEHADIRAN</label>
+  <input id="peratus" readonly>
+
+  <label>NAMA GURU</label>
+  <input id="guru" type="text">
+
+  <label>TAJUK AKTIVITI LAPORAN</label>
+  <input id="tajuk" type="text">
+
+  <label>OBJEKTIF AKTIVITI</label>
+  <textarea id="objektif"></textarea>
+
+  <label>LAPORAN AKTIVITI</label>
+  <textarea id="laporan"></textarea>
+
+  <label>GAMBAR AKTIVITI (MAX 3)</label>
+  <input id="gambar" type="file" multiple accept="image/*">
+
+  <div class="btn">
+    <button onclick="simpanData()">💾 SIMPAN</button>
+    <button onclick="janaPDF()">📄 JANA PDF</button>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
